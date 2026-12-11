@@ -293,7 +293,11 @@ function drawPlayer() {
   ctx.strokeStyle = '#b59b00';
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.roundRect(player.x, player.y, player.w, player.h, 6);
+  if (ctx.roundRect) {
+    ctx.roundRect(player.x, player.y, player.w, player.h, 6);
+  } else {
+    ctx.rect(player.x, player.y, player.w, player.h);
+  }
   ctx.fill();
   ctx.stroke();
 
@@ -342,8 +346,3 @@ function draw() {
   bubbles.forEach(b => {
     ctx.beginPath();
     ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-    ctx.fill();
-  });
-
-  coinItems.forEach(c => {
-    ctx.fillStyle = '#ffd166';
